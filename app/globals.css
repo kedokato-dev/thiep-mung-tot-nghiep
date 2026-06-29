@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-noto-sans), system-ui, sans-serif;
+  --font-display: var(--font-be-vietnam), system-ui, sans-serif;
+  --color-brand: #db2777;
+  --color-brand-soft: #f472b6;
+  --color-gold: #ca8a04;
+  --color-ink: #831843;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  color: #1f2937;
+  font-family: var(--font-noto-sans), system-ui, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 100% -10%, #fae8ff 0%, transparent 55%),
+    radial-gradient(1000px 500px at -10% 110%, #ddd6fe 0%, transparent 55%),
+    linear-gradient(160deg, #fdf2f8 0%, #faf5ff 50%, #eef2ff 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* Thanh cuộn mảnh, tinh tế cho panel form */
+.thin-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(219, 39, 119, 0.25);
+  border-radius: 999px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Vân giấy mịn — phủ nhẹ lên thiệp để khử cảm giác gradient phẳng (export-safe). */
+.card-grain {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='160'%20height='160'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.85'%20numOctaves='2'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='saturate'%20values='0'/%3E%3C/filter%3E%3Crect%20width='160'%20height='160'%20filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  opacity: 0.045;
+  border-radius: inherit;
+}
+
+/* ---- Hiệu ứng thiệp ---- */
+@keyframes floatDown {
+  0% {
+    transform: translateY(-10%) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110%) translateX(var(--drift, 20px)) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes auroraShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 35px -8px var(--glow, rgba(212, 175, 55, 0.5)),
+      inset 0 0 24px -14px var(--glow, rgba(212, 175, 55, 0.4));
+  }
+  50% {
+    box-shadow:
+      0 0 60px -4px var(--glow, rgba(212, 175, 55, 0.75)),
+      inset 0 0 30px -10px var(--glow, rgba(212, 175, 55, 0.6));
+  }
+}
+
+@keyframes matrixFall {
+  0% {
+    transform: translateY(-110%);
+  }
+  100% {
+    transform: translateY(110%);
+  }
+}
+
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.blink-cursor {
+  display: inline-block;
+  animation: blink 1.05s step-end infinite;
+}
+
+.fx-matrix-col {
+  position: absolute;
+  top: 0;
+  white-space: pre;
+  line-height: 1.15;
+  letter-spacing: 1px;
+  will-change: transform;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ---- Khung ảnh ---- */
+.photo-arch {
+  border-radius: 50% 50% 14px 14px;
+}
+
+.photo-polaroid {
+  padding: 8px 8px 0;
+  border-radius: 4px;
+  transform: rotate(-3deg);
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes kenburns {
+  0% {
+    transform: scale(1) translate(0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate(-1.5%, -1.5%);
+  }
+}
+
+.photo-kenburns {
+  animation: kenburns 14s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-kenburns {
+    animation: none !important;
+  }
+}
+
+.exporting .photo-kenburns {
+  animation: none !important;
+  transform: none !important;
+}
+
+.fx-particle {
+  position: absolute;
+  top: 0;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.fx-aurora::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.18) 25%,
+    rgba(255, 255, 255, 0) 50%,
+    rgba(255, 255, 255, 0.14) 75%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 200%;
+  animation: auroraShift 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-particle,
+  .fx-matrix-col,
+  .blink-cursor,
+  .fx-aurora::before {
+    animation: none !important;
+  }
+}
+
+/* Khi đang export: ẩn mọi hiệu ứng động để ảnh tĩnh sạch sẽ */
+.exporting .fx-particle,
+.exporting .fx-matrix-col,
+.exporting .fx-aurora::before {
+  display: none !important;
+}
+.exporting .fx-glow {
+  animation: none !important;
+}
+.exporting .blink-cursor {
+  opacity: 1 !important;
+  animation: none !important;
+}
