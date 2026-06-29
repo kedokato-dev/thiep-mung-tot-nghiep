@@ -11,6 +11,7 @@ import FontPicker from "./FontPicker";
 import EffectPicker from "./EffectPicker";
 import PhotoUploader from "./PhotoUploader";
 import PhotoStylePicker from "./PhotoStylePicker";
+import QuotePicker from "./QuotePicker";
 
 interface Props {
   data: InvitationData;
@@ -56,11 +57,48 @@ export default function InvitationForm({
       >
         <PhotoUploader
           photo={data.photo}
-          onChange={(url) => update("photo", url)}
+          photoOriginal={data.photoOriginal}
+          photoCrop={data.photoCrop}
+          photoStyle={data.photoStyle}
+          update={update}
         />
         <PhotoStylePicker
           styleId={data.photoStyle}
           onChange={(id) => update("photoStyle", id)}
+        />
+        {data.photoStyle === "background" && (
+          <div className="flex flex-col gap-1.5 rounded-xl border border-slate-200 bg-slate-50 p-3">
+            <div className="flex items-center justify-between">
+              <label className="text-sm font-medium text-slate-700">Độ mờ nền</label>
+              <span className="text-sm font-semibold text-pink-600">
+                {Math.round((data.bgOverlayOpacity ?? 1) * 100)}%
+              </span>
+            </div>
+            <input
+              type="range"
+              min={0}
+              max={100}
+              value={Math.round((data.bgOverlayOpacity ?? 1) * 100)}
+              onChange={(e) =>
+                update("bgOverlayOpacity", Number(e.target.value) / 100)
+              }
+              className="w-full accent-pink-500"
+            />
+            <div className="flex justify-between text-xs text-slate-400">
+              <span>Thấy ảnh rõ</span>
+              <span>Mờ hoàn toàn</span>
+            </div>
+          </div>
+        )}
+      </FormSection>
+
+      <FormSection
+        title="Câu quote vui"
+        subtitle="Thêm câu quote dí dỏm ngành phần mềm (tùy chọn)"
+      >
+        <QuotePicker
+          value={data.quote}
+          onChange={(v) => update("quote", v)}
         />
       </FormSection>
 

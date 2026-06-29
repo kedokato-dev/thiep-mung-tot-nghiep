@@ -130,6 +130,108 @@ export function FernOutline({
   );
 }
 
+/* ===== Hoạ tiết tech (chủ đề Kỹ sư phần mềm) — mạng lưới node + ánh sao ===== */
+
+// Mạng lưới node (constellation/graph) — gợi AI · data · kết nối, nét thanh thoát.
+const CONSTELLATION_NODES: [number, number, "dot" | "accent" | "ring" | "halo"][] = [
+  [26, 30, "ring"],
+  [54, 16, "dot"],
+  [40, 56, "accent"],
+  [80, 40, "halo"],
+  [64, 78, "dot"],
+  [106, 64, "ring"],
+  [34, 96, "dot"],
+  [92, 102, "accent"],
+  [60, 116, "dot"],
+  [116, 30, "dot"],
+];
+const CONSTELLATION_EDGES: [number, number][] = [
+  [0, 1], [0, 2], [1, 3], [2, 3], [2, 4], [3, 4], [3, 9], [3, 5],
+  [4, 6], [4, 7], [5, 7], [6, 8], [8, 7], [4, 8], [5, 9],
+];
+
+export function TechConstellation({
+  ink,
+  node,
+  canvas,
+  className = "",
+}: {
+  ink: string;
+  node: string;
+  canvas: string;
+  className?: string;
+}) {
+  return (
+    <svg viewBox="0 0 140 150" className={className} fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+      {/* cạnh nối */}
+      <g stroke={ink} strokeWidth="1" opacity="0.38">
+        {CONSTELLATION_EDGES.map(([a, b], i) => (
+          <line
+            key={i}
+            x1={CONSTELLATION_NODES[a][0]}
+            y1={CONSTELLATION_NODES[a][1]}
+            x2={CONSTELLATION_NODES[b][0]}
+            y2={CONSTELLATION_NODES[b][1]}
+          />
+        ))}
+      </g>
+      {/* node */}
+      {CONSTELLATION_NODES.map(([x, y, type], i) => {
+        if (type === "halo")
+          return (
+            <g key={i}>
+              <circle cx={x} cy={y} r="9" fill={node} opacity="0.14" />
+              <circle cx={x} cy={y} r="3" fill={node} />
+            </g>
+          );
+        if (type === "ring")
+          return (
+            <g key={i}>
+              <circle cx={x} cy={y} r="4" fill={canvas} stroke={node} strokeWidth="1.4" />
+              <circle cx={x} cy={y} r="1.3" fill={node} />
+            </g>
+          );
+        if (type === "accent")
+          return <circle key={i} cx={x} cy={y} r="2.8" fill={node} />;
+        return <circle key={i} cx={x} cy={y} r="2.1" fill={ink} />;
+      })}
+    </svg>
+  );
+}
+
+// Ánh sao lấp lánh (sparkle 4 cánh) — rải nhẹ tạo cảm giác "digital".
+function Sparkle({ x, y, s, color }: { x: number; y: number; s: number; color: string }) {
+  return (
+    <path
+      transform={`translate(${x} ${y}) scale(${s})`}
+      d="M7 0 C7.7 4 10 6.3 14 7 C10 7.7 7.7 10 7 14 C6.3 10 4 7.7 0 7 C4 6.3 6.3 4 7 0 Z"
+      fill={color}
+    />
+  );
+}
+
+export function TechSparkles({
+  color,
+  accent,
+  className = "",
+}: {
+  color: string;
+  accent: string;
+  className?: string;
+}) {
+  return (
+    <svg viewBox="0 0 56 56" className={className} fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+      <g opacity="0.9">
+        <Sparkle x={6} y={10} s={1.1} color={accent} />
+        <Sparkle x={34} y={4} s={0.7} color={color} />
+        <Sparkle x={26} y={32} s={0.55} color={color} />
+      </g>
+      <circle cx={46} cy={34} r={2.1} fill={accent} opacity="0.8" />
+      <circle cx={16} cy={46} r={1.6} fill={color} opacity="0.7" />
+    </svg>
+  );
+}
+
 /* --------------------- Mũ tốt nghiệp + cuộn bằng --------------------- */
 export function GradCapDiploma({
   ink,

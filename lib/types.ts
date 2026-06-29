@@ -29,14 +29,29 @@ export interface InvitationData {
   notes: string; // Ghi chú đặc biệt
 
   // Ảnh cá nhân
-  photo: string; // data URL (rỗng nếu chưa có)
+  photo: string; // data URL ảnh ĐÃ cắt + đúng tỷ lệ khung (rỗng nếu chưa có)
+  photoOriginal: string; // data URL ảnh gốc đã resize (giữ để cắt lại; rỗng nếu chưa có)
+  photoCrop: PhotoCrop | null; // thông số cắt để bake lại / chỉnh lại không phá huỷ
   photoStyle: PhotoStyleId;
+  bgOverlayOpacity: number; // 0–1, chỉ dùng khi photoStyle="background"
 
   // Tùy chỉnh hiển thị
   audience: AudienceType;
   themeId: string;
   fontId: string;
   effectId: string;
+
+  // Câu quote vui hiển thị ở chân thiệp (rỗng = ẩn). Dùng cho nhóm Kỹ sư phần mềm.
+  quote: string;
+}
+
+// Thông số cắt ảnh (theo hệ toạ độ viewport của CropModal). Lưu cùng ảnh gốc
+// để mở lại đúng vị trí và bake lại khi đổi tỷ lệ khung.
+export interface PhotoCrop {
+  scale: number; // hệ số phóng đại so với ảnh gốc
+  x: number; // dịch ngang ảnh trong viewport (px, ≤ 0)
+  y: number; // dịch dọc ảnh trong viewport (px, ≤ 0)
+  rotation: 0 | 90 | 180 | 270; // góc xoay
 }
 
 export type PhotoStyleId =
@@ -85,7 +100,10 @@ export interface ThemeColors {
   illus?: IllustratedColors; // chỉ dùng cho variant "illustrated"
 }
 
-export type CardVariant = "classic" | "code" | "illustrated";
+export type CardVariant = "classic" | "code" | "illustrated" | "engineer";
+
+// Hoạ tiết nền tech (rất mờ) cho variant "engineer".
+export type EngineerPattern = "grid" | "binary" | "nodes" | "circuit";
 
 // Hoạ tiết trang trí chủ đề (icon header + watermark + góc).
 export type ThemeMotif =
@@ -105,6 +123,7 @@ export interface Theme {
   defaultEffectId: string;
   variant?: CardVariant; // mặc định "classic"
   motif?: ThemeMotif; // mặc định "graduation"
+  pattern?: EngineerPattern; // chỉ variant "engineer" — hoạ tiết nền tech
 }
 
 export interface FontOption {

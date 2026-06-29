@@ -1,4 +1,5 @@
 import type { PhotoStyleId } from "@/lib/types";
+import { PHOTO_FRAME } from "@/lib/photoStyles";
 
 interface Props {
   photo: string;
@@ -26,12 +27,10 @@ export default function CardPhoto({
         ? "photo-arch"
         : "rounded-2xl";
 
-  const size =
-    style === "circle"
-      ? { width: 120, height: 120 }
-      : style === "arch"
-        ? { width: 140, height: 168 }
-        : { width: 168, height: 130 };
+  // Kích thước hiển thị lấy từ nguồn sự thật PHOTO_FRAME (cùng tỷ lệ với khung cắt
+  // ⇒ ảnh đã bake hiển thị đúng y như lúc căn, object-cover không cắt thêm).
+  const frame = PHOTO_FRAME[style] ?? PHOTO_FRAME.framed;
+  const size = { width: frame.w, height: frame.h };
 
   const inner = photo ? (
     /* eslint-disable-next-line @next/next/no-img-element */

@@ -4,10 +4,11 @@ import { forwardRef } from "react";
 import type { InvitationData, Theme, FontOption } from "@/lib/types";
 import { getThemeById } from "@/lib/themes";
 import { getFontById, MONO_FONT } from "@/lib/fonts";
-import { INLINE_PHOTO_STYLES } from "@/lib/photoStyles";
+import { INLINE_PHOTO_STYLES, PHOTO_FRAME } from "@/lib/photoStyles";
 import { formatDateTime, formatDeadline } from "@/lib/date";
 import CardEffects from "./CardEffects";
 import IllustratedContent from "./IllustratedContent";
+import EngineerContent from "./EngineerContent";
 import CardPhoto from "./CardPhoto";
 import {
   CornerOrnament,
@@ -68,6 +69,7 @@ const InvitationCard = forwardRef<HTMLDivElement, { data: InvitationData }>(
     const font = getFontById(data.fontId);
     const isGlow = data.effectId === "glow";
     const isBackground = data.photoStyle === "background";
+    const isHero = data.photoStyle === "hero";
     const darkTheme = isLightColor(theme.colors.text);
     const isIllustrated = theme.variant === "illustrated";
     const scrim = darkTheme
@@ -103,7 +105,11 @@ const InvitationCard = forwardRef<HTMLDivElement, { data: InvitationData }>(
               alt="Ảnh nền tốt nghiệp"
               className="photo-kenburns absolute inset-0 h-full w-full object-cover"
             />
-            <div className="absolute inset-0" style={{ background: scrim }} aria-hidden />
+            <div
+              className="absolute inset-0"
+              style={{ background: scrim, opacity: data.bgOverlayOpacity ?? 1 }}
+              aria-hidden
+            />
           </>
         )}
 
@@ -124,8 +130,12 @@ const InvitationCard = forwardRef<HTMLDivElement, { data: InvitationData }>(
           accent={theme.colors.accent}
           accentSoft={theme.colors.accentSoft}
         />
+        {/* Ảnh phủ đầu (hero) — render ở cấp gốc nên hiển thị trên MỌI theme */}
+        {isHero && <HeroBanner data={data} theme={theme} />}
         {theme.variant === "illustrated" ? (
           <IllustratedContent data={data} theme={theme} font={font} />
+        ) : theme.variant === "engineer" ? (
+          <EngineerContent data={data} theme={theme} font={font} />
         ) : theme.variant === "code" ? (
           <CodeContent data={data} theme={theme} font={font} />
         ) : (
@@ -135,6 +145,47 @@ const InvitationCard = forwardRef<HTMLDivElement, { data: InvitationData }>(
     );
   },
 );
+
+/* Banner ảnh phủ đầu — dùng chung cho mọi variant (classic/engineer/illustrated/code). */
+function HeroBanner({ data, theme }: { data: InvitationData; theme: Theme }) {
+  const c = theme.colors;
+  if (data.photo) {
+    return (
+      <div
+        className="relative w-full overflow-hidden"
+        style={{ aspectRatio: `${PHOTO_FRAME.hero.w} / ${PHOTO_FRAME.hero.h}` }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={data.photo}
+          alt="Ảnh tốt nghiệp"
+          className="photo-kenburns h-full w-full object-cover"
+        />
+        <div
+          className="absolute inset-x-0 bottom-0 h-20"
+          style={{ background: "linear-gradient(180deg, transparent, rgba(0,0,0,0.35))" }}
+          aria-hidden
+        />
+        <div
+          className="absolute inset-x-0 bottom-0 h-[3px]"
+          style={{ background: `linear-gradient(90deg, transparent, ${c.accent}, transparent)` }}
+        />
+      </div>
+    );
+  }
+  return (
+    <div
+      className="flex w-full items-center justify-center text-sm"
+      style={{
+        aspectRatio: `${PHOTO_FRAME.hero.w} / ${PHOTO_FRAME.hero.h}`,
+        background: `${c.accentSoft}26`,
+        color: c.muted,
+      }}
+    >
+      Ảnh phủ đầu — tải ảnh của bạn
+    </div>
+  );
+}
 
 /* ----------------------------- Classic layout ----------------------------- */
 
@@ -161,35 +212,6 @@ function ClassicContent({
 
   return (
     <>
-      {/* Hero banner */}
-      {isHero &&
-        (data.photo ? (
-          <div className="relative h-44 w-full overflow-hidden sm:h-52">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={data.photo}
-              alt="Ảnh tốt nghiệp"
-              className="photo-kenburns h-full w-full object-cover"
-            />
-            <div
-              className="absolute inset-x-0 bottom-0 h-20"
-              style={{ background: "linear-gradient(180deg, transparent, rgba(0,0,0,0.35))" }}
-              aria-hidden
-            />
-            <div
-              className="absolute inset-x-0 bottom-0 h-[3px]"
-              style={{ background: `linear-gradient(90deg, transparent, ${c.accent}, transparent)` }}
-            />
-          </div>
-        ) : (
-          <div
-            className="flex h-44 w-full items-center justify-center text-sm sm:h-52"
-            style={{ background: `${c.accentSoft}26`, color: c.muted }}
-          >
-            Ảnh phủ đầu — tải ảnh của bạn
-          </div>
-        ))}
-
       <div style={{ padding: "clamp(24px, 5vw, 44px)" }}>
         {showFrame && (
           <>

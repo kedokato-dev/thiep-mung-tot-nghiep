@@ -3,6 +3,7 @@
 import type { InvitationData, Theme, FontOption, IllustratedColors } from "@/lib/types";
 import { formatDateTime, formatDeadline } from "@/lib/date";
 import { INLINE_PHOTO_STYLES } from "@/lib/photoStyles";
+import { MONO_FONT } from "@/lib/fonts";
 import CardPhoto from "./CardPhoto";
 import { PinIcon } from "./icons";
 import {
@@ -11,6 +12,8 @@ import {
   FernOutline,
   GradCapDiploma,
   LeafBranch,
+  TechConstellation,
+  TechSparkles,
 } from "./illustrations";
 
 const FALLBACK_ILLUS: IllustratedColors = {
@@ -40,31 +43,74 @@ export default function IllustratedContent({
 
   const style = data.photoStyle;
   const hasInlinePhoto = INLINE_PHOTO_STYLES.includes(style);
+  const isTech = !!theme.motif && theme.motif !== "graduation";
 
   return (
     <div className="relative">
       <BlobField blobs={il.blobs} ink={il.ink} />
 
-      {/* Hoạ tiết thực vật ở các góc */}
-      <LeafBranch
-        ink={il.ink}
-        inkAlt={il.inkAlt}
-        className="pointer-events-none absolute left-0 top-0 h-36 w-24 -translate-x-2 -translate-y-2"
-      />
-      <LeafBranch
-        ink={il.ink}
-        inkAlt={il.inkAlt}
-        className="pointer-events-none absolute right-0 top-0 h-28 w-20 -translate-y-1 translate-x-2 -scale-x-100 opacity-90"
-      />
-      <FernOutline
-        ink={il.ink}
-        className="pointer-events-none absolute bottom-0 left-0 h-24 w-16 -translate-x-3 translate-y-3 opacity-55"
-      />
-      <BerrySprig
-        ink={il.ink}
-        berry={il.inkAlt}
-        className="pointer-events-none absolute bottom-0 right-0 h-24 w-20 translate-x-3 translate-y-3 opacity-90"
-      />
+      {isTech ? (
+        /* Mạng lưới node + ánh sao — chủ đề kỹ sư phần mềm */
+        <>
+          <TechConstellation
+            ink={il.ink}
+            node={il.inkAlt}
+            canvas={il.canvas}
+            className="pointer-events-none absolute left-0 top-0 h-36 w-32 -translate-x-3 -translate-y-3"
+          />
+          <TechConstellation
+            ink={il.ink}
+            node={il.inkAlt}
+            canvas={il.canvas}
+            className="pointer-events-none absolute right-0 top-0 h-32 w-28 -translate-y-2 translate-x-3 -scale-x-100 opacity-90"
+          />
+          <TechConstellation
+            ink={il.ink}
+            node={il.inkAlt}
+            canvas={il.canvas}
+            className="pointer-events-none absolute bottom-0 left-0 h-28 w-24 -translate-x-3 translate-y-3 -scale-y-100 opacity-75"
+          />
+          <TechConstellation
+            ink={il.ink}
+            node={il.inkAlt}
+            canvas={il.canvas}
+            className="pointer-events-none absolute bottom-0 right-0 h-36 w-28 translate-x-3 translate-y-3 -scale-100 opacity-90"
+          />
+          <TechSparkles
+            color={il.ink}
+            accent={il.inkAlt}
+            className="pointer-events-none absolute left-5 top-[34%] h-11 w-11 opacity-80"
+          />
+          <TechSparkles
+            color={il.inkAlt}
+            accent={il.ink}
+            className="pointer-events-none absolute right-6 top-[44%] h-9 w-9 -scale-x-100 opacity-70"
+          />
+        </>
+      ) : (
+        /* Hoạ tiết thực vật ở các góc */
+        <>
+          <LeafBranch
+            ink={il.ink}
+            inkAlt={il.inkAlt}
+            className="pointer-events-none absolute left-0 top-0 h-36 w-24 -translate-x-2 -translate-y-2"
+          />
+          <LeafBranch
+            ink={il.ink}
+            inkAlt={il.inkAlt}
+            className="pointer-events-none absolute right-0 top-0 h-28 w-20 -translate-y-1 translate-x-2 -scale-x-100 opacity-90"
+          />
+          <FernOutline
+            ink={il.ink}
+            className="pointer-events-none absolute bottom-0 left-0 h-24 w-16 -translate-x-3 translate-y-3 opacity-55"
+          />
+          <BerrySprig
+            ink={il.ink}
+            berry={il.inkAlt}
+            className="pointer-events-none absolute bottom-0 right-0 h-24 w-20 translate-x-3 translate-y-3 opacity-90"
+          />
+        </>
+      )}
 
       <div
         className="relative z-10 flex flex-col items-center text-center"
@@ -212,6 +258,19 @@ export default function IllustratedContent({
                 {deadline ? `trước ${deadline}` : ""}
               </p>
             )}
+          </div>
+        )}
+
+        {/* Quote vui */}
+        {data.quote && (
+          <div
+            className="mt-5 w-full max-w-[90%] rounded-xl px-4 py-2.5 text-left"
+            style={{ background: c.panel, border: `1px solid ${c.border}` }}
+          >
+            <span style={{ fontFamily: MONO_FONT, color: il.ink }}>{"// "}</span>
+            <span className="italic" style={{ fontFamily: font.cssVar, color: c.text }}>
+              {data.quote}
+            </span>
           </div>
         )}
       </div>

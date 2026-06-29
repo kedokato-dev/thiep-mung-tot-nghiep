@@ -144,6 +144,29 @@ export default function EditorShell() {
             <div className="mx-auto w-full max-w-[460px]">
               <InvitationCard ref={cardRef} data={data} />
             </div>
+
+            {/* Slider độ mờ nền — chỉ hiện khi dùng kiểu ảnh nền toàn thiệp */}
+            {data.photoStyle === "background" && (
+              <div className="mx-auto mt-3 flex w-full max-w-[460px] items-center gap-3 rounded-2xl border border-pink-100 bg-white/80 px-4 py-3 backdrop-blur-sm">
+                <span className="shrink-0 text-xs font-medium text-slate-500">
+                  Độ mờ nền
+                </span>
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  value={Math.round((data.bgOverlayOpacity ?? 1) * 100)}
+                  onChange={(e) =>
+                    update("bgOverlayOpacity", Number(e.target.value) / 100)
+                  }
+                  className="flex-1 accent-pink-500"
+                />
+                <span className="w-9 shrink-0 text-right text-sm font-semibold text-pink-600">
+                  {Math.round((data.bgOverlayOpacity ?? 1) * 100)}%
+                </span>
+              </div>
+            )}
+
             <p className="mt-3 text-center text-xs text-slate-400">
               Hiệu ứng động sẽ tự tắt khi tải về để ảnh sắc nét.
             </p>
